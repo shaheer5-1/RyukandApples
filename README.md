@@ -1,4 +1,6 @@
 # Ryuk and Apples
+## Major Disclaimer
+In no way is my project affiliated with Death Note franchise in any way. This is just a fan made project.
 ## Background
 I remember having been crazy about Death Note when I first watched it with my sister. I had been around 14 and the franchise is definitely when of my favorites to date!
 ## The Game
