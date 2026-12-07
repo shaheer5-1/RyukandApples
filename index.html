@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <canvas id="Screen" width="1280" height="720" style="border: 1px solid #000;">
+    <canvas id="Screen" width="1910" height="1050" style="border: 1px solid #000;">
 
     </canvas>
 
@@ -17,17 +17,39 @@
         ctx.fillStyle = 'black';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = 'red';
-        let x=50; let y=50;
+        let x=50; let y=50; let xryuk=0;
+        let left = false; let right = false;
         ctx.fillRect(x,y,50,50);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                left = true;
+            } else if (e.key === 'ArrowRight') {
+                right = true;
+            }
+        });
+        document.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft') {
+                left = false;
+            } else if (e.key === 'ArrowRight') {
+                right = false;
+            }
+        });
         function gameloop() {
             ctx.fillStyle = 'black';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            x+=5;
+            y+=5;
             ctx.fillStyle = 'red';
             ctx.fillRect(x,y,50,50);
-            if (x > canvas.width) {
-                x = -50;
+            if (y>canvas.height) {
+                y=0;
             }
+            if (left) {
+                xryuk=Math.max(0,xryuk-5);
+            } else if (right) {
+                xryuk=Math.min(canvas.width-5,xryuk+5);
+            }
+            ctx.fillStyle = 'white';
+            ctx.fillRect(xryuk,canvas.height-50,100,25);
             requestAnimationFrame(gameloop);
         }
         gameloop();
