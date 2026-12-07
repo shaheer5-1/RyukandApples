@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <canvas id="Screen" width="1910" height="1050" style="border: 1px solid #000;">
+    <canvas id="Screen" width="1900" height="1050" style="border: 1px solid #000;">
 
     </canvas>
 
@@ -16,9 +16,15 @@
 
         ctx.fillStyle = 'black';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+        function updatePoints() {
+            ctx.font= "30px Arial";
+            ctx.fillStyle = 'red';
+            ctx.fillText(`Points: ${points}`, 10, 40);
+        }
         ctx.fillStyle = 'red';
         let x=50; let y=50; let xryuk=0;
         let left = false; let right = false;
+        let points = 0;
         ctx.fillRect(x,y,50,50);
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') {
@@ -51,6 +57,10 @@
             ctx.fillStyle = 'white';
             ctx.fillRect(xryuk,canvas.height-50,100,25);
             requestAnimationFrame(gameloop);
+            if (y===canvas.height-55 && (Math.abs(xryuk-x)<100)) {
+                points++;
+            }
+            updatePoints();
         }
         gameloop();
     </script>
