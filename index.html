@@ -1,1 +1,36 @@
-!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="Screen" width="1280" height="720" style="border: 1px solid #000;">
+
+    </canvas>
+
+    <script>
+        const canvas = document.getElementById('Screen');
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = 'black';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'red';
+        let x=50; let y=50;
+        ctx.fillRect(x,y,50,50);
+        function gameloop() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            x+=5;
+            ctx.fillStyle = 'red';
+            ctx.fillRect(x,y,50,50);
+            if (x > canvas.width) {
+                x = -50;
+            }
+            requestAnimationFrame(gameloop);
+        }
+        gameloop();
+    </script>
+</body>
+</html>
