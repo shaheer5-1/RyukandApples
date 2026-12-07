@@ -21,10 +21,10 @@
             ctx.fillStyle = 'red';
             ctx.fillText(`Points: ${points}`, 10, 40);
         }
-        ctx.fillStyle = 'red';
         let x=50; let y=50; let xryuk=0;
         let left = false; let right = false;
         let points = 0;
+        ctx.fillStyle = 'red';
         ctx.fillRect(x,y,50,50);
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') {
@@ -50,15 +50,21 @@
                 y=0;
             }
             if (left) {
-                xryuk=Math.max(0,xryuk-5);
+                xryuk=Math.max(0,xryuk-10);
             } else if (right) {
-                xryuk=Math.min(canvas.width-5,xryuk+5);
+                xryuk=Math.min(canvas.width-5,xryuk+10);
+            }
+            if (y>=canvas.height){
+                y=0;
+                x=Math.random()*(canvas.width-50);
             }
             ctx.fillStyle = 'white';
             ctx.fillRect(xryuk,canvas.height-50,100,25);
             requestAnimationFrame(gameloop);
-            if (y===canvas.height-55 && (Math.abs(xryuk-x)<100)) {
+            if (((y+50>=canvas.height-50) && (y<=canvas.height-25)) && (xryuk<=x+50 && xryuk+100>=x)) {
                 points++;
+                y=0;
+                x=Math.random()*(canvas.width-50);
             }
             updatePoints();
         }
