@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <canvas id="Screen" width="1900" height="1050" style="border: 1px solid #000;">
+    <canvas id="Screen" width="1280" height="720" style="border: 1px solid #000;">
 
     </canvas>
 
@@ -25,8 +25,10 @@
         let left = false; let right = false;
         let points = 0;
         let lives=3;
+        let gameoverFlag=false;
+        let speed=5;
         const appleImg=new Image();
-        appleImg.src='assets/apple.png';
+        appleImg.src='assets/Apple.png';
         // ctx.drawImage(appleImg,x,y,50,50);
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') {
@@ -56,20 +58,17 @@
             lives=3;
         }
         const ryukImg=new Image();
-        ryukImg.src='assets/ryuk.png';
+        ryukImg.src='assets/Ryuk.png';
         function gameloop() {
-            ctx.fillStyle = 'purple';
+            ctx.fillStyle = 'blue';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(ryukImg,xryuk,canvas.height-150,300,150);
-            y+=5;
+            y+=speed;
             ctx.drawImage(appleImg,x,y,50,50);
-            if (y>canvas.height) {
-                y=0;
-            }
             if (left) {
                 xryuk=Math.max(0,xryuk-10);
             } else if (right) {
-                xryuk=Math.min(canvas.width-5,xryuk+10);
+                xryuk=Math.min(canvas.width-300,xryuk+10);
             }
             if (y>=canvas.height){
                 y=0;
@@ -77,6 +76,7 @@
                 lives--;
             }
             if (lives<=0) {
+                gameoverFlag=true;
                 gameover();
                 return;
             }
@@ -85,11 +85,30 @@
                 points++;
                 y=0;
                 x=Math.random()*(canvas.width-50);
+                speed=Math.max(5,points);
+            }
+            if (y>canvas.height) {
+                y=0;
             }
             updatePoints();
             updateLives();
         }
         gameloop();
+        function resetGame() {
+            points = 0;
+            lives = 3;
+            xryuk = 0;
+            speed=5;
+            x = 50;
+            y = 50;
+            gameoverFlag = false;
+            gameloop();
+        }
+        document.addEventListener('keydown', (e) => {
+            if (gameoverFlag && e.key === 'r') {
+                resetGame();
+            }
+        });
     </script>
 </body>
 </html>
