@@ -24,8 +24,10 @@
         let x=50; let y=50; let xryuk=0;
         let left = false; let right = false;
         let points = 0;
-        ctx.fillStyle = 'red';
-        ctx.fillRect(x,y,50,50);
+        let lives=3;
+        const appleImg=new Image();
+        appleImg.src='assets/apple.png';
+        // ctx.drawImage(appleImg,x,y,50,50);
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') {
                 left = true;
@@ -40,12 +42,27 @@
                 right = false;
             }
         });
-        function gameloop() {
-            ctx.fillStyle = 'black';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            y+=5;
+        function updateLives() {
+            ctx.font= "30px Arial";
             ctx.fillStyle = 'red';
-            ctx.fillRect(x,y,50,50);
+            ctx.fillText(`Lives: ${lives}`, 10, 80);
+        }
+        function gameover() {
+            ctx.font= "50px Arial";
+            ctx.fillStyle = 'red';
+            // ctx.textAlign = 'center';
+            ctx.fillText(`Game Over! Your score is ${points}`, canvas.width/2-300, canvas.height/2);
+            points=0;
+            lives=3;
+        }
+        const ryukImg=new Image();
+        ryukImg.src='assets/ryuk.png';
+        function gameloop() {
+            ctx.fillStyle = 'purple';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(ryukImg,xryuk,canvas.height-150,300,150);
+            y+=5;
+            ctx.drawImage(appleImg,x,y,50,50);
             if (y>canvas.height) {
                 y=0;
             }
@@ -57,16 +74,20 @@
             if (y>=canvas.height){
                 y=0;
                 x=Math.random()*(canvas.width-50);
+                lives--;
             }
-            ctx.fillStyle = 'white';
-            ctx.fillRect(xryuk,canvas.height-50,100,25);
+            if (lives<=0) {
+                gameover();
+                return;
+            }
             requestAnimationFrame(gameloop);
-            if (((y+50>=canvas.height-50) && (y<=canvas.height-25)) && (xryuk<=x+50 && xryuk+100>=x)) {
+            if (((y+50>=canvas.height-150) && (y<=canvas.height-25)) && (xryuk<=x+100 && xryuk+300>=x)) {
                 points++;
                 y=0;
                 x=Math.random()*(canvas.width-50);
             }
             updatePoints();
+            updateLives();
         }
         gameloop();
     </script>
